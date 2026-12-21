@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Entry writer for The Reindeer Wedding."""
+"""Entry writer for The Reindeer Wedding.
+
+Writes ENTRY_TEXT exactly as-is: no trailing newline is added, because
+the scorer compares the submitted text byte-for-byte. The output file is
+chmodded to 0o644 after a plain open() write so a scorer running under a
+different uid can still read it.
+"""
 
 import argparse
 import os
